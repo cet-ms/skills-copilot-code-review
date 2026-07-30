@@ -3,7 +3,7 @@ Authentication endpoints for the High School Management System API
 """
 
 from fastapi import APIRouter, HTTPException
-from typing import Dict, Any
+from typing import Dict, Any, Optional
 
 from ..database import teachers_collection, verify_password
 
@@ -11,6 +11,20 @@ router = APIRouter(
     prefix="/auth",
     tags=["auth"]
 )
+
+
+def require_teacher(username: Optional[str]) -> Dict[str, Any]:
+    """Resolve a teacher account by username, raising 401 when the account is unknown."""
+    if not username:
+        raise HTTPException(
+            status_code=401, detail="Authentication required for this action")
+
+    teacher = teachers_collection.find_one({"_id": username})
+    if not teacher:
+        raise HTTPException(
+            status_code=401, detail="Invalid teacher credentials")
+
+    return teacher
 
 
 @router.post("/login")
