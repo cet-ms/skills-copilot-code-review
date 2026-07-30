@@ -665,10 +665,326 @@ footer {
   background-color: rgba(255, 255, 255, 0.3);
 }
 
+.announcement-banners {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.announcement-banners:empty {
+  display: none;
+}
+
 .announcement-banner {
-  background-color: #3a783b;
-  color: white;
-  text-align: center;
-  padding: 15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: linear-gradient(135deg, #2e7d32, #3a783b);
+  color: #ffffff;
+  padding: 12px 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.announcement-icon {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+.announcement-text {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.announcement-text strong {
+  display: block;
+  font-size: 0.95rem;
+  margin-bottom: 2px;
+}
+
+/* Announcements management modal */
+.modal-content.wide {
+  max-width: 640px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.close-announcements-modal {
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  padding: 0 6px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.close-announcements-modal:hover {
+  color: var(--text-primary);
+}
+
+#announcements-modal .modal-content h3 {
+  color: var(--primary);
+  font-size: 1.2rem;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.announcements-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+#announcements-message {
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+  border: 1px solid transparent;
+}
+
+#announcements-message.success {
+  background-color: var(--success-light);
+  border-color: var(--success);
+  color: var(--success);
+}
+
+#announcements-message.error {
+  background-color: var(--error-light);
+  border-color: var(--error);
+  color: var(--error);
+}
+
+#announcements-message.info {
+  background-color: var(--info-light);
+  border-color: var(--info);
+  color: var(--info);
+}
+
+.announcements-hint {
+  flex: 1 1 240px;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.announcement-form {
+  background-color: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.announcement-form h4 {
+  color: var(--primary);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.announcement-form .form-group {
+  margin-bottom: 10px;
+}
+
+.announcement-form label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
   font-weight: bold;
+  color: var(--text-primary);
+}
+
+.announcement-form input[type="text"],
+.announcement-form input[type="datetime-local"],
+.announcement-form textarea {
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 0.85rem;
+  background-color: var(--surface);
+  color: var(--text-primary);
+}
+
+.announcement-form input:focus,
+.announcement-form textarea:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 2px rgba(83, 75, 174, 0.15);
+}
+
+.announcement-form textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+
+.optional-tag {
+  font-weight: normal;
+  color: var(--text-secondary);
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1 1 180px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.secondary-button {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover {
+  background-color: var(--border-light);
+}
+
+.danger-button {
+  background-color: var(--error);
+  color: #ffffff;
+}
+
+.danger-button:hover {
+  background-color: #a01f1f;
+}
+
+.announcements-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.announcements-empty {
+  text-align: center;
+  padding: 16px;
+  color: var(--text-secondary);
+  background-color: var(--background);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+.announcement-card {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  background-color: var(--surface);
+}
+
+.announcement-card.active {
+  border-left-color: var(--success);
+}
+
+.announcement-card.scheduled {
+  border-left-color: var(--warning);
+}
+
+.announcement-card.expired {
+  border-left-color: var(--border-focus);
+  background-color: var(--background);
+}
+
+.announcement-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.announcement-card-header h4 {
+  font-size: 0.95rem;
+  color: var(--primary);
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-badge.active {
+  background-color: var(--success-light);
+  color: var(--success);
+}
+
+.status-badge.scheduled {
+  background-color: var(--warning-light);
+  color: #8a5a00;
+}
+
+.status-badge.expired {
+  background-color: var(--border-light);
+  color: var(--text-secondary);
+}
+
+.announcement-card-message {
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.announcement-card-dates {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.announcement-card-actions {
+  display: flex;
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  #user-controls {
+    position: static;
+    margin-top: 10px;
+    width: 100%;
+  }
+
+  #user-status {
+    justify-content: center;
+  }
+
+  #user-info {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .announcements-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .announcement-card-actions button,
+  .form-actions button {
+    flex: 1;
+  }
 }
