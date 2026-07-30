@@ -14,7 +14,7 @@ router = APIRouter(
 
 
 def require_teacher(username: Optional[str]) -> Dict[str, Any]:
-    """Resolve a signed in teacher, raising 401 when the account is unknown."""
+    """Resolve a teacher account by username, raising 401 when the account is unknown."""
     if not username:
         raise HTTPException(
             status_code=401, detail="Authentication required for this action")
